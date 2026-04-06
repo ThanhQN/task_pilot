@@ -1,0 +1,134 @@
+.sidebar {
+  align-items: center;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--panel) 96%, white), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-lg) + 0.15rem);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  gap: 0.9rem;
+  justify-content: space-between;
+  height: 5rem;
+  padding: 0.65rem 1rem;
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.brand {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.brandMark {
+  align-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  border-radius: 0.85rem;
+  color: white;
+  display: inline-flex;
+  font-size: 0.85rem;
+  font-weight: 800;
+  height: 2.4rem;
+  justify-content: center;
+  letter-spacing: 0.06em;
+  width: 2.4rem;
+}
+
+.brandCopy {
+  display: flex;
+  min-width: 0;
+}
+
+.brandTitle {
+  font-size: 1rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  gap: 0.55rem;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.navButton {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 0 rgba(23, 107, 135, 0);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  min-width: 8.5rem;
+  padding: 0.75rem 0.9rem;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.navButton:hover {
+  background: color-mix(in srgb, var(--accent-soft) 28%, white);
+  border-color: color-mix(in srgb, var(--accent) 16%, var(--border));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.navButton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 26%, white);
+  outline-offset: 2px;
+}
+
+.navButtonActive {
+  background: color-mix(in srgb, var(--accent-soft) 70%, white);
+  border-color: color-mix(in srgb, var(--accent) 24%, var(--border));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text-primary);
+}
+
+.navLabel {
+  font-weight: 700;
+}
+
+@media (max-width: 1120px) {
+  .nav {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .sidebar {
+    gap: 0.7rem;
+    height: 4.6rem;
+    padding-inline: 0.75rem;
+  }
+
+  .brandTitle {
+    font-size: 0.95rem;
+  }
+
+  .navButton {
+    min-width: 7rem;
+    padding: 0.65rem 0.75rem;
+  }
+}

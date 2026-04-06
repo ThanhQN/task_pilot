@@ -1,0 +1,401 @@
+.section {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.eyebrow,
+.panelEyebrow {
+  color: #55684c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.statLabel,
+.branchProgress {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workspace {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 22rem);
+}
+
+.treeRegion {
+  min-width: 0;
+}
+
+.treePanel {
+  display: grid;
+  gap: 0.75rem;
+  min-height: 28rem;
+  overflow: hidden;
+}
+
+.treeHeader {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.treeTitle,
+.panelTitle {
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+}
+
+.treeControls {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.searchField {
+  min-width: min(18rem, 42vw);
+}
+
+.treeMap {
+  background:
+    radial-gradient(circle at top center, rgba(184, 221, 231, 0.45), transparent 38%),
+    linear-gradient(180deg, rgba(250, 247, 241, 0.82), rgba(239, 235, 225, 0.72));
+  border: 1px solid rgba(85, 104, 76, 0.1);
+  border-radius: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  overflow: auto;
+  padding: 0.85rem;
+  position: relative;
+}
+
+.rootGrid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  position: relative;
+  z-index: 1;
+}
+
+.rootBranch {
+  display: grid;
+  width: 100%;
+}
+
+.branchRow {
+  display: block;
+}
+
+.branchCard {
+  --branch-glow: rgba(85, 104, 76, 0.12);
+  --branch-surface: rgba(255, 255, 255, 0.86);
+  background: linear-gradient(180deg, var(--branch-surface), rgba(255, 255, 255, 0.68));
+  border: 1px solid rgba(25, 35, 45, 0.08);
+  border-left: 0.4rem solid color-mix(in srgb, var(--accent-soft) 55%, #55684c);
+  border-radius: calc(0.95rem - min(var(--branch-depth), 2) * 0.06rem);
+  box-shadow:
+    0 10px 24px rgba(25, 35, 45, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.7rem;
+  position: relative;
+}
+
+.branchCard::before {
+  background: linear-gradient(90deg, var(--branch-glow), transparent);
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.branchDomain {
+  min-height: 0;
+  width: 100%;
+}
+
+.branchTopic {
+  margin-left: 0.9rem;
+}
+
+.branchSubtopic {
+  margin-left: 1.2rem;
+}
+
+.branchCardSelected {
+  border-color: rgba(15, 76, 92, 0.18);
+  box-shadow:
+    0 14px 30px rgba(15, 76, 92, 0.1),
+    inset 0 0 0 1px rgba(184, 221, 231, 0.55);
+}
+
+.branchSurface {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.branchHeader {
+  align-items: start;
+  display: flex;
+  gap: 0.4rem;
+  justify-content: space-between;
+}
+
+.branchTitleGroup {
+  align-items: center;
+  display: flex;
+  gap: 0.4rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.branchActions {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.45rem;
+}
+
+.branchTitle {
+  display: block;
+  flex: 1 1 auto;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  min-width: 0;
+}
+
+.branchProgress {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.branchToggle {
+  align-items: center;
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--accent-strong);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  height: 1.4rem;
+  justify-content: center;
+  line-height: 1;
+  margin-left: -0.1rem;
+  padding: 0;
+  width: 1.4rem;
+}
+
+.branchSpacer {
+  display: block;
+  height: 1.4rem;
+  width: 1.4rem;
+}
+
+.kindBadge {
+  background: rgba(184, 221, 231, 0.65);
+  border-radius: 999px;
+  color: var(--accent-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.5rem;
+  text-transform: uppercase;
+}
+
+.branchChildren {
+  border-top: 1px dashed rgba(85, 104, 76, 0.16);
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.65rem;
+}
+
+.detailPanel {
+  align-content: start;
+  align-self: start;
+  display: grid;
+  gap: 0.75rem;
+  max-height: calc(100vh - 7.25rem);
+  overflow: auto;
+  position: sticky;
+  top: 6.25rem;
+}
+
+.panelHeader {
+  align-items: start;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.breadcrumb {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(85, 104, 76, 0.12);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 0.3rem 0.55rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sliderField {
+  align-items: center;
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.sliderInput {
+  appearance: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: auto;
+  padding: 0;
+}
+
+.sliderInput:focus-visible {
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.sliderInput::-webkit-slider-runnable-track {
+  background: color-mix(in srgb, var(--accent-soft) 38%, white);
+  border-radius: 999px;
+  height: 0.4rem;
+}
+
+.sliderInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  border: 2px solid white;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(15, 76, 92, 0.18);
+  height: 1rem;
+  margin-top: -0.3rem;
+  width: 1rem;
+}
+
+.sliderInput::-moz-range-track {
+  background: color-mix(in srgb, var(--accent-soft) 38%, white);
+  border: none;
+  border-radius: 999px;
+  height: 0.4rem;
+}
+
+.sliderInput::-moz-range-thumb {
+  background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+  border: 2px solid white;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(15, 76, 92, 0.18);
+  height: 1rem;
+  width: 1rem;
+}
+
+.sliderValue {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-width: 2.75rem;
+  text-align: right;
+}
+
+.formActions,
+.deleteActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.createPanel {
+  background: linear-gradient(180deg, rgba(234, 244, 231, 0.72), rgba(255, 255, 255, 0.86));
+  border: 1px solid rgba(85, 104, 76, 0.12);
+  border-radius: 0.85rem;
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.75rem;
+}
+
+.createTitle {
+  font-weight: 700;
+}
+
+.deleteZone {
+  border-top: 1px solid rgba(85, 104, 76, 0.1);
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+}
+
+@media (max-width: 1080px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .detailPanel {
+    max-height: none;
+    overflow: visible;
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .treeHeader,
+  .panelHeader,
+  .branchHeader,
+  .treeControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .branchProgress {
+    align-items: start;
+    text-align: left;
+  }
+
+  .trunk {
+    display: none;
+  }
+
+  .branchTopic,
+  .branchSubtopic {
+    margin-left: 0.5rem;
+  }
+}

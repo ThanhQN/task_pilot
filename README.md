@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Task Pilot
 
-## Getting Started
+Task Pilot is a local-first productivity workspace built with Next.js 16 and React 19. It combines:
 
-First, run the development server:
+- task management
+- learning cards
+- daily goal reflection
+- a hierarchical knowledge tree
+- JSON import/export tools
+
+## Development
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` starts the local dev server
+- `npm run lint` runs ESLint
+- `npm run build` creates a production build
+- `npm run start` serves the production build
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` contains the App Router entrypoints
+- `components/` contains shared layout and UI building blocks
+- `features/` contains view-specific UI for tasks, reflections, knowledge, and tools
+- `state/` contains the client state provider and reducer
+- `lib/` contains domain types, normalization, seed data, and utility functions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data Model
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+App data is stored in `localStorage` and can be exported/imported as JSON from the Tools view.
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This project uses the App Router, so server components remain the default unless a file explicitly opts into `"use client"`.
+- The repository intentionally uses CSS modules instead of Tailwind utilities.

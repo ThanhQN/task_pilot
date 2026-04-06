@@ -1,0 +1,145 @@
+.section {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.board {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  overflow-x: auto;
+}
+
+.column {
+  background: #eef2f7;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 1.25rem;
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.07);
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.85rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.todoLane {
+  background:
+    linear-gradient(180deg, rgba(217, 236, 248, 0.95), rgba(238, 242, 247, 0.96));
+}
+
+.progressLane {
+  background:
+    linear-gradient(180deg, rgba(255, 233, 202, 0.95), rgba(238, 242, 247, 0.96));
+}
+
+.doneLane {
+  background:
+    linear-gradient(180deg, rgba(214, 243, 226, 0.95), rgba(238, 242, 247, 0.96));
+}
+
+.columnActive {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: 0 24px 56px rgba(15, 76, 92, 0.14);
+  transform: translateY(-2px);
+}
+
+.columnHeader {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: 1rem;
+  box-sizing: border-box;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  padding: 0.9rem 0.95rem;
+  position: sticky;
+  align-self: start;
+  top: 0;
+  backdrop-filter: blur(12px);
+  z-index: 1;
+}
+
+.columnTitle {
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.columnCount {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.addCardButton {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: var(--accent-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0;
+}
+
+.columnBody {
+  align-items: start;
+  align-content: start;
+  display: grid;
+  gap: 0.9rem;
+  grid-auto-rows: max-content;
+}
+
+.cardSlot {
+  display: grid;
+  border-radius: 1rem;
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.cardSlotActive {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, white);
+  transform: translateY(-1px);
+}
+
+.columnEmpty {
+  align-items: center;
+  border: 1px dashed rgba(17, 24, 39, 0.14);
+  border-radius: 1rem;
+  color: var(--text-muted);
+  box-sizing: border-box;
+  display: flex;
+  font-size: 0.88rem;
+  flex: 0 0 auto;
+  height: 3.25rem;
+  line-height: 1;
+  justify-content: center;
+  justify-self: stretch;
+  max-width: none;
+  min-width: 0;
+  max-height: 3.25rem;
+  min-height: 3.25rem;
+  width: 100%;
+  margin-top: 0.1rem;
+  overflow: hidden;
+  padding: 0 0.9rem;
+  text-align: center;
+  text-wrap: nowrap;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}

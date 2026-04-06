@@ -1,0 +1,57 @@
+.button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font: inherit;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.7rem 1.1rem;
+  text-decoration: none;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 35%, white);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: var(--shadow-soft);
+  color: white;
+}
+
+.secondary {
+  background: color-mix(in srgb, var(--panel) 92%, white);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.danger {
+  background: color-mix(in srgb, var(--danger) 88%, white);
+  color: white;
+}
+
+.small {
+  min-height: 2.3rem;
+  padding: 0.55rem 0.9rem;
+}
